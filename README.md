@@ -1,2 +1,2 @@
-# mercado
-primeiro repositorio versionado
+# Mercado
+Projeto de um site para vendas online
