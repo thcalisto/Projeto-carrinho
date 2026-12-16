@@ -1,0 +1,53 @@
+CREATE DATABASE mini_loja;
+USE mini_loja;
+
+-- Tabela de usuários
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(50) NOT NULL UNIQUE,    
+    senha VARCHAR(255) NOT NULL,
+    papel ENUM('admin', 'cliente') NOT NULL
+);
+
+-- Tabela de produtos
+CREATE TABLE produtos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    descricao TEXT,
+    preco DECIMAL(10, 2) NOT NULL,
+    quantidade INT NOT NULL,
+    imagem VARCHAR(255) NOT NULL
+);
+
+-- Tabela do carrinho
+CREATE TABLE carrinho (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    produto_id INT NOT NULL,
+    quantidade INT NOT NULL,
+    preco_total DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+    FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE
+);
+
+
+
+INSERT INTO produtos (nome, descricao, preco, quantidade, imagem) VALUES
+('Kit Presente Sabonetes', '(4 itens)', 50.00, 50, 'br-11134207-7r98o-lnbkind0f4bt87.jpg'),
+('Kit Presente Natal Gold', '(2 itens)', 110.00, 30, 'a65027aba9bcd3f393d065cdf62aa42b.webp'),
+('Kit Presente Natal Accordes', '(2 itens)', 200.00, 20, 'br-11134207-7r98q-lmt97xh0ppgrda.jpg'),
+('Kit Presente Natal Cuide-se Bem De leite', '(2 itens)', 50.00, 15, 'kit-presente-natal-cuide-se-bem-deleite-2-itens1-b41694943d18afb8f716984308937377-1024-1024.jpg'),
+('Kit Presente Natal Cuide-se Bem Boa Noite', '(3 itens)', 130.00, 25, 'ea4d715266908eaf562014acf720f7b5.webp'),
+('Kit Presente Natal Cuide-se Bem Nuvem', '(2 itens)', 50.00, 25, 'da1d4aff-5a66-4279-998d-ecd1d194bfd7-bot-54049-cuide-se-bem-nuvem-sabonete-liquido-creme-hidratante-maos-frontal-01.webp'),
+('Kit Presente Natal Dark Mint', '(2 itens)', 200.00, 25, 'kit-presente-natal-botica-214-dark-mint-2-itens1-46509e56e3e2155bad16983284040345-640-0.jpg'),
+('Kit Presente Natal Celebre Masculino', '(2 itens)', 105.00, 25, 'd6921aba-7070-426f-be77-393ccde3b34b-bot-58466-natal-kit-celebre-agora-masc-frontal-01.webp'),
+('Kit Presente Natal Malbec', '(4 itens)', 290.00, 25, '69ce7210-eb0e-476c-bb49-7f1e768251a4-bot-54018-kit-natal-malbec-colonia-desodorante-antitranspirante-aerosol-shower-gel-creme-hidratante-frontal-01.webp'),
+('Kit Presente Natal Zaad', '(2 itens)', 310.00, 25, 'sg-11134201-7rbkl-lmz0olxk2rww77.jpg'),
+('Kit Presente Natal Uomini', '(2 itens)', 180.00, 25, 'D_NQ_NP_672714-MLA78996880273_092024-O.webp'),
+('Kit Presente Natal Malbec X', '(2 itens)', 225.00, 25, 'd844b062-fe41-44ee-a421-c39f681b5efd-bot-54022-kit-natal-malbec-x-shower-gel-colonia-frontal-01.webp');
+
+
+
+INSERT INTO usuarios (usuario, senha, papel) VALUES
+('admin', 'admin123', 'admin'), 
+('cliente', 'cliente123', 'cliente');
